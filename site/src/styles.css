@@ -619,7 +619,7 @@ button {
 }
 
 .service-img {
-  aspect-ratio: 4 / 4;
+  aspect-ratio: 4 / 3;
   overflow: hidden;
   background: var(--bg-soft);
 }
@@ -636,33 +636,33 @@ button {
 }
 
 .service-body {
-  padding: 20px;
+  padding: 16px;
   display: flex;
   flex-direction: column;
   flex: 1;
 }
 
 .service-tag {
-  font-size: 0.7rem;
+  font-size: 0.68rem;
   font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--gold-deep);
-  margin-bottom: 6px;
+  margin-bottom: 4px;
 }
 
 .service-body h3 {
   font-family: var(--font-serif);
-  font-size: 1.5rem;
+  font-size: 1.32rem;
   font-weight: 600;
   line-height: 1.15;
-  margin-bottom: 8px;
+  margin-bottom: 6px;
 }
 
 .service-body p {
-  font-size: 0.88rem;
+  font-size: 0.84rem;
   color: var(--ink-muted);
-  margin-bottom: 18px;
+  margin-bottom: 14px;
   flex: 1;
 }
 
@@ -1055,8 +1055,36 @@ button {
   .menu-toggle {
     display: flex;
   }
+  .hero {
+    padding: 36px 0 64px;
+  }
+  .hero-grid {
+    gap: 32px;
+  }
+  .hero-media {
+    order: -1;
+  }
+  .services-grid,
   .portfolio-grid {
-    grid-template-columns: repeat(2, 1fr);
+    display: flex;
+    overflow-x: auto;
+    gap: 14px;
+    padding-bottom: 10px;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .services-grid::-webkit-scrollbar,
+  .portfolio-grid::-webkit-scrollbar {
+    display: none;
+  }
+  .service-card {
+    flex: 0 0 74%;
+    scroll-snap-align: center;
+  }
+  .portfolio-item {
+    flex: 0 0 80%;
+    scroll-snap-align: center;
   }
   .about-list {
     grid-template-columns: 1fr;
@@ -1067,9 +1095,11 @@ button {
 }
 
 @media (max-width: 520px) {
-  .services-grid,
-  .portfolio-grid {
-    grid-template-columns: 1fr;
+  .service-card {
+    flex: 0 0 78%;
+  }
+  .portfolio-item {
+    flex: 0 0 84%;
   }
 }
 
