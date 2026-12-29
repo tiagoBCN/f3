@@ -53,11 +53,43 @@
     reveals.forEach((el) => el.classList.add('is-visible'));
   }
 
-  // Portfolio Lightbox
+  // Portfolio Lightbox (Instagram Stories style)
   const lightbox = document.getElementById('lightbox');
   const lightboxImg = document.getElementById('lightbox-img');
+  const lightboxTag = document.getElementById('lightbox-tag');
   const lightboxCaption = document.getElementById('lightbox-caption');
   const lightboxClose = document.getElementById('lightbox-close');
+  const storyProgress = document.getElementById('story-progress');
+  const storyPrev = document.getElementById('story-prev');
+  const storyNext = document.getElementById('story-next');
+
+  const portfolioItems = Array.from(document.querySelectorAll('.portfolio-item'));
+  let currentIndex = 0;
+
+  if (storyProgress && portfolioItems.length) {
+    storyProgress.innerHTML = portfolioItems
+      .map(() => '<span class="story-bar"></span>')
+      .join('');
+  }
+  const progressBars = storyProgress ? Array.from(storyProgress.querySelectorAll('.story-bar')) : [];
+
+  const renderStory = (index) => {
+    const item = portfolioItems[index];
+    if (!item || !lightboxImg || !lightboxCaption) return;
+    const img = item.querySelector('img');
+    const tag = item.querySelector('.portfolio-caption span')?.textContent || 'Portfólio';
+    const title = item.querySelector('.portfolio-caption strong')?.textContent || '';
+    if (!img) return;
+    currentIndex = index;
+    lightboxImg.src = img.currentSrc || img.src;
+    lightboxImg.alt = img.alt;
+    if (lightboxTag) lightboxTag.textContent = tag;
+    lightboxCaption.textContent = title;
+    progressBars.forEach((bar, i) => {
+      bar.classList.toggle('is-done', i < index);
+      bar.classList.toggle('is-active', i === index);
+    });
+  };
 
   const closeLightbox = () => {
     if (!lightbox) return;
@@ -65,17 +97,27 @@
     document.body.style.overflow = '';
   };
 
-  document.querySelectorAll('.portfolio-item').forEach((item) => {
+  const stepStory = (delta) => {
+    if (!portfolioItems.length) return;
+    const next = (currentIndex + delta + portfolioItems.length) % portfolioItems.length;
+    renderStory(next);
+  };
+
+  portfolioItems.forEach((item, index) => {
     item.addEventListener('click', () => {
-      const img = item.querySelector('img');
-      const title = item.querySelector('.portfolio-caption strong')?.textContent || '';
-      if (!img || !lightbox || !lightboxImg || !lightboxCaption) return;
-      lightboxImg.src = img.currentSrc || img.src;
-      lightboxImg.alt = img.alt;
-      lightboxCaption.textContent = title;
-      lightbox.classList.add('is-open');
+      renderStory(index);
+      lightbox?.classList.add('is-open');
       document.body.style.overflow = 'hidden';
     });
+  });
+
+  storyPrev?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    stepStory(-1);
+  });
+  storyNext?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    stepStory(1);
   });
 
   lightboxClose?.addEventListener('click', closeLightbox);

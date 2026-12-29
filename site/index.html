@@ -676,11 +676,34 @@
     </svg>
   </a>
 
-  <!-- Portfolio Lightbox -->
-  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Visualização da foto">
-    <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Fechar visualização">&times;</button>
-    <img id="lightbox-img" src="" alt="">
-    <p class="lightbox-caption" id="lightbox-caption"></p>
+  <!-- Portfolio Lightbox (Instagram Stories style) -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Visualização em formato Stories">
+    <div class="story-viewer" id="story-viewer">
+      <div class="story-progress" id="story-progress" aria-hidden="true"></div>
+      <div class="story-header">
+        <div class="story-author">
+          <img src="assets/img/hero-anny.jpg" alt="Studio Anny Karollina" class="story-avatar">
+          <div>
+            <strong>studioannykarollina</strong>
+            <span>Portfólio</span>
+          </div>
+        </div>
+        <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Fechar visualização">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <path d="M18 6L6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <button type="button" class="story-nav story-prev" id="story-prev" aria-label="Foto anterior"></button>
+      <button type="button" class="story-nav story-next" id="story-next" aria-label="Próxima foto"></button>
+
+      <img id="lightbox-img" src="" alt="" class="story-img">
+      <div class="story-footer">
+        <span id="lightbox-tag"></span>
+        <p id="lightbox-caption"></p>
+      </div>
+    </div>
   </div>
 
   <script src="src/script.js"></script>
